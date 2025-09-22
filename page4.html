@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meri Radha ❤️, My Forever</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      text-align: center;
+      color: #fff;
+      background: radial-gradient(circle at center, #0b0f29, #1a103d, #000000);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* Floating */
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff7bcb;
+      text-shadow: 0 0 25px rgba(255, 123, 203, 0.8);
+      margin-top: 80px;
+    }
+
+    p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      line-height: 1.8;
+      margin: 20px;
+      color: #ffe6f7;
+      text-shadow: 0 0 15px rgba(255, 192, 203, 0.7);
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 80%;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 192, 203, 0.5);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* Hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: rise 8s linear infinite;
+      opacity: 0.7;
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Buttons */
+    .btn {
+      margin: 20px 0;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255, 123, 203, 0.9);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+      box-shadow: 0 0 20px rgba(255, 123, 203, 0.7);
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 123, 203, 1);
+    }
+
+    /* Music button */
+    .music-btn {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: rgba(255, 123, 203, 0.8);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+      box-shadow: 0 0 15px rgba(255, 123, 203, 0.7);
+      animation: float 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Music button -->
+  <button class="music-btn" onclick="toggleMusic()">🎶 Play Music</button>
+  <audio id="bg-music" loop>
+    <source src="https://www.dropbox.com/scl/fi/g4qb46ub79bcs9lnh2qzs/Maula-mere-maula.mp3?rlkey=30wrmyruhplhotacnfr2legic&st=d7stlyzf&dl=0&raw=1" type="audio/mpeg">
+  </audio>
+
+  <h1 class="floating">Meri Radha ❤️, My Forever 🌸✨</h1>
+
+  <!-- Replace with your image -->
+  <img src="images/smile plez.jpg" alt="Love Image">
+
+  <p class="floating">
+    Ek pyari si smile kardo meri zindagi 😁❤️ Tumhari wi muskaan
+    hayee yrr tumhari muskaan dekh kar toh sukoon mil jata h ❤️🥰
+    mai hamesha tumhare sath hu My Jaan 🥺❤️ Infinity I Love you soo much ❤️✨
+  </p>
+
+  <!-- Replay button -->
+  <button class="btn floating" onclick="location.href='index.html'">
+    Replay from Page 1 ❤️
+  </button>
+
+  <script>
+    // Stars
+    for (let i = 0; i < 100; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(star);
+    }
+
+    // Hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+      heart.style.transform = `scale(${Math.random() * 0.6 + 0.4}) rotate(45deg)`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 400);
+
+    // Music control
+    function toggleMusic() {
+      const music = document.getElementById("bg-music");
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+  </script>
+</body>
+</html>

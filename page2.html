@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Huggie Time ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#03102b;
+    --bg2:#0b274a;
+    --bg3:#4b3b9b;
+    --accent:#ffd8f7;
+    --heart:#ff4d6d;
+    --glass: rgba(255,255,255,0.06);
+  }
+
+  html,body{height:100%;margin:0;font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial;color:#fff;overflow:hidden}
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+      radial-gradient(circle at 25% 25%, rgba(123,92,255,0.12) 0%, transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(107,224,255,0.08) 0%, transparent 40%),
+      linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+  }
+
+  /* realistic star layers (parallax) */
+  .stars, .stars2, .stars3 {
+    position: fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .stars::after, .stars2::after, .stars3::after {
+    content:""; position:absolute; inset:0; background-repeat: repeat; background-size:2000px 2000px;
+    animation: moveStars 220s linear infinite;
+    opacity: 0.95; filter: blur(.4px);
+  }
+  .stars::after {
+    background-image:
+      radial-gradient(1px 1px at 120px 210px, #fff, transparent),
+      radial-gradient(1px 1px at 410px 600px, #fff, transparent),
+      radial-gradient(2px 2px at 920px 300px, #fff, transparent),
+      radial-gradient(1px 1px at 1400px 900px, #fff, transparent);
+  }
+  .stars2::after {
+    background-image:
+      radial-gradient(1.6px 1.6px at 200px 150px, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 800px 400px, #fff, transparent),
+      radial-gradient(2px 2px at 1600px 1200px, #fff, transparent);
+    animation-duration: 350s;
+    opacity:0.8;
+  }
+  .stars3::after {
+    background-image:
+      radial-gradient(2px 2px at 300px 100px, #fff, transparent),
+      radial-gradient(1px 1px at 600px 1500px, #fff, transparent);
+    animation-duration: 480s;
+    opacity:0.7;
+  }
+  @keyframes moveStars{from{transform:translateY(0)}to{transform:translateY(-2200px)}}
+
+  /* wrapper + card (float together) */
+  .wrap{width:min(920px,96vw);max-width:920px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .card{
+    width:100%;
+    border-radius:18px;
+    padding:26px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px) saturate(1.05);
+    text-align:center;
+    animation: floatCard 5.5s ease-in-out infinite;
+  }
+  @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* heading + text + buttons */
+  h1{margin:0;font-size:clamp(1.2rem,3vw,1.9rem);color:var(--accent);text-shadow:0 8px 30px rgba(155,107,255,0.08)}
+  .lead{margin-top:12px;color:#f6e9ff;font-size:1rem;line-height:1.6}
+
+  .btn {
+    display:inline-block; padding:10px 18px; margin:12px 8px;
+    border-radius:999px; cursor:pointer; font-weight:600;
+    color:#fff; border:1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+    transition: transform .18s ease, background .2s;
+  }
+  .btn:hover{ transform:translateY(-4px); background: rgba(255,255,255,0.06) }
+
+  /* top music control (same placement as page1) */
+  .music-wrap{ display:flex; justify-content:center; width:100%; }
+  .music-btn{
+    padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03); color:#fff; cursor:pointer; font-weight:600;
+    backdrop-filter: blur(6px);
+  }
+
+  /* hug image + fade-in */
+  #hugSection{ margin-top:16px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  #hugImage{
+    width:min(420px,86%); border-radius:14px; display:none;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    transform-origin:center;
+  }
+  .fade-in { animation: reveal 550ms cubic-bezier(.2,.9,.2,1) forwards; display:block; }
+  @keyframes reveal{ from{opacity:0; transform:scale(.92) translateY(14px)} to{opacity:1; transform:scale(1) translateY(0)} }
+
+  /* hearts spawn */
+  .heart {
+    position:fixed; bottom:-36px; width:20px; height:20px; z-index:4; transform:rotate(45deg);
+    background: var(--heart);
+    filter: drop-shadow(0 8px 18px rgba(255,90,150,0.14));
+  }
+  .heart::before, .heart::after { content:""; position:absolute; width:20px; height:20px; background:var(--heart); border-radius:50%; }
+  .heart::before{ top:-10px; left:0 } .heart::after{ left:-10px; top:0 }
+  @keyframes heartFly{ 0%{ transform: translateY(0) rotate(45deg); opacity:.9 } 100%{ transform: translateY(-110vh) rotate(45deg); opacity:0 } }
+
+  /* small responsive tune */
+  @media(max-width:520px){
+    .card{ padding:20px }
+    h1{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="stars2" aria-hidden="true"></div>
+  <div class="stars3" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- music button centered above card -->
+    <div class="music-wrap">
+      <button class="music-btn" id="musicBtn">🎶 Play music</button>
+    </div>
+
+    <div class="card" role="main" aria-live="polite">
+      <h1>Wifey ek huggie dedo na 🫣❤️</h1>
+
+      <p class="lead">Bas ek chhota sa huggie… please? 🥺</p>
+
+      <div>
+        <button class="btn" id="hugBtn">My Boy come here ❤️</button>
+      </div>
+
+      <div id="hugSection">
+        <!-- hidden until button clicked -->
+        <img id="hugImage" src="images/hug.jpg" alt="hug image">
+        <button class="btn" id="nextBtn" style="display:none">aree aree madam ji 🫣❤️ hame bhi click karlo todha</button>
+      </div>
+
+      <p style="margin-top:8px;color:#e6d7ff;font-size:.92rem">Tap anywhere to sprinkle hearts ✨</p>
+    </div>
+  </div>
+
+<script>
+  // music toggle (play/pause)
+  const audio = new Audio("https://www.dropbox.com/scl/fi/rfml5vtpdsomp1e35bgen/Yung-Kai.mp3?rlkey=jgr0eqhofeugt44lba0u2m3ix&st=kko3upga&dl=0&raw=1");
+  audio.loop = true; audio.volume = 0.7;
+  const musicBtn = document.getElementById("musicBtn");
+  musicBtn.addEventListener("click", ()=>{
+    if (audio.paused) { audio.play().catch(()=>{}); musicBtn.textContent = "⏸ Pause music"; }
+    else { audio.pause(); musicBtn.textContent = "🎶 Play music"; }
+  });
+
+  // show hug image + fade in + show next button (fade)
+  const hugBtn = document.getElementById("hugBtn");
+  const hugImage = document.getElementById("hugImage");
+  const nextBtn = document.getElementById("nextBtn");
+  hugBtn.addEventListener("click", ()=>{
+    // reveal image
+    hugImage.classList.add("fade-in");
+    // display image (fade-in CSS handles)
+    hugImage.style.display = "block";
+    // small delay, then show next button with fade class
+    setTimeout(()=>{
+      nextBtn.style.display = "inline-block";
+      nextBtn.classList.add("fade-in");
+      // next button click -> page3
+      nextBtn.onclick = () => location.href = "page3.html";
+    }, 250);
+    // optional: small sparkle by spawning a few hearts
+    for (let i=0;i<6;i++) spawnHeart();
+  });
+
+  // spawn hearts on body click (interactive)
+  function spawnHeart(){
+    const el = document.createElement("div");
+    el.className = "heart";
+    const size = 14 + Math.random() * 20;
+    el.style.width = size + "px";
+    el.style.height = size + "px";
+    el.style.left = Math.random() * 92 + "vw";
+    el.style.bottom = (-30 - Math.random()*30) + "px";
+    // set a random animation duration & fly
+    const dur = 4200 + Math.random()*3800;
+    el.style.animation = `heartFly ${dur}ms linear forwards`;
+    document.body.appendChild(el);
+    setTimeout(()=> el.remove(), dur + 100);
+  }
+
+  // spawn a soft heart occasionally to keep atmosphere
+  setInterval(()=> { if (Math.random() < 0.6) spawnHeart(); }, 900);
+
+  // body click -> spawn one heart (makes the page interactive)
+  document.addEventListener("click", (e)=> {
+    // avoid triggering when clicking music or buttons (they also work)
+    const t = e.target;
+    if (t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "IMG") return;
+    spawnHeart();
+  });
+</script>
+</body>
+</html>
